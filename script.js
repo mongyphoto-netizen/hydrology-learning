@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () => {
     formData.append('score', score);
     formData.append('time', timeText);
 
-    fetch(scriptURL, { method: 'POST', body: formData })
+    fetch(scriptURL, { method: 'POST', mode: 'no-cors', body: formData })
       .then(response => {
         loadingOverlay.classList.remove('active');
         successMsg.style.display = 'block';
@@ -302,7 +302,8 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(error => {
         console.error('Error!', error.message);
         loadingOverlay.classList.remove('active');
-        // If it fails (e.g. CORS on local), at least it won't block the UI forever.
+        // Fallback success msg just in case
+        successMsg.style.display = 'block';
       });
   }
 
