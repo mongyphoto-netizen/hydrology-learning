@@ -1,0 +1,444 @@
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #eff6ff;
+  --primary-hover: #dbeafe;
+  --secondary: #047857;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --bg-main: #f3f4f6;
+  --bg-card: #ffffff;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Top Navigation */
+.top-navbar {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  height: 70px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  margin-right: 2rem;
+}
+
+.nav-brand h1 {
+  color: var(--primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.top-nav-links {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  gap: 0.5rem;
+  scrollbar-width: thin;
+}
+
+.nav-item {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--bg-main);
+  color: var(--primary);
+}
+
+.nav-item.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background-color: var(--bg-main);
+}
+
+.page-view {
+  display: none;
+  padding: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.page-view.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h2 {
+  font-size: 2rem;
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+/* Layout for Image and Tables */
+.content-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 1200px) {
+  .content-grid {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* Image Section */
+.image-section {
+  flex: 2; /* Gives image 2/3 of the space on large screens */
+  background-color: var(--bg-card);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  overflow: hidden;
+  position: sticky;
+  top: 2rem;
+}
+
+.image-container {
+  width: 100%;
+}
+
+.image-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 80vh; /* Prevent image from being taller than the screen */
+}
+
+/* Tables Section */
+.tables-section {
+  flex: 1; /* Gives tables 1/3 of the space */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.category-table-container {
+  background-color: var(--bg-card);
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.category-table-container h3 {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--border);
+  margin: 0;
+}
+
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.vocab-table th, .vocab-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.vocab-table th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vocab-table tr {
+  transition: background-color 0.2s;
+}
+
+.vocab-table tr:last-child td {
+  border-bottom: none;
+}
+
+.vocab-table tr:hover {
+  background-color: var(--primary-hover);
+}
+
+.term-cell {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.meaning-cell {
+  color: var(--text-main);
+}
+
+/* Login Overlay */
+.login-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(17, 24, 39, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.login-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.login-card {
+  background-color: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.login-card h2 {
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.login-card p {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.btn-primary {
+  display: inline-block;
+  width: 100%;
+  background-color: var(--primary);
+  color: white;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #1e40af;
+}
+
+.btn-secondary {
+  display: inline-block;
+  background-color: white;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-main);
+}
+
+.mt-4 { margin-top: 1rem; }
+.text-center { text-align: center; }
+
+/* Quiz Styles */
+.quiz-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 50vh;
+}
+
+.quiz-card {
+  background-color: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+  border: 1px solid var(--border);
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--primary-light);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quiz-question {
+  font-size: 1.5rem;
+  color: var(--primary);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .quiz-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.quiz-btn {
+  background-color: white;
+  border: 2px solid var(--border);
+  color: var(--text-main);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.quiz-btn:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.quiz-btn.correct {
+  background-color: #d1fae5;
+  border-color: #059669;
+  color: #065f46;
+}
+
+.quiz-btn.wrong {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+/* Result Screen */
+.result-details {
+  background-color: var(--primary-light);
+  padding: 2rem;
+  border-radius: 0.5rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+
+.result-details p {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.final-score {
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.nav-item.quiz-nav-btn {
+  background-color: var(--primary);
+  color: white;
+}
+
+.nav-item.quiz-nav-btn:hover {
+  background-color: #1e40af;
+  color: white;
+}

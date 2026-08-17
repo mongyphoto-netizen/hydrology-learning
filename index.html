@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำศัพท์อุทกวิทยา (Hydrology Vocabulary)</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <!-- Login Screen -->
+  <div id="login-overlay" class="login-overlay active">
+    <div class="login-card">
+      <h2>ลงทะเบียนเข้าใช้งาน</h2>
+      <p>กรุณากรอกข้อมูลเพื่อบันทึกคะแนนสอบ</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="student-name">ชื่อ - นามสกุล</label>
+          <input type="text" id="student-name" required placeholder="นายสมชาย ใจดี">
+        </div>
+        <div class="form-group">
+          <label for="student-code">รหัสนักศึกษา</label>
+          <input type="text" id="student-code" required placeholder="123456789">
+        </div>
+        <button type="submit" class="btn-primary">เข้าสู่บทเรียน</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    <!-- Top Navigation -->
+    <header class="top-navbar">
+      <div class="nav-brand">
+        <h1>อุทกวิทยา (Hydrology)</h1>
+      </div>
+      <nav class="top-nav-links" id="top-nav">
+        <!-- Populated by JS -->
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      <!-- Dashboard Pages populated by JS -->
+      
+      <!-- Quiz View -->
+      <div class="page-view" id="page-quiz">
+        <div class="page-header">
+          <h2>แบบทดสอบ (Quiz)</h2>
+          <p>ทดสอบความรู้ 20 ข้อ (สุ่มจาก 300 คำศัพท์)</p>
+        </div>
+        
+        <div id="quiz-intro" class="quiz-container">
+          <div class="quiz-card text-center">
+            <h3>พร้อมหรือยัง?</h3>
+            <p>ระบบจะสุ่มคำถาม 20 ข้อ สลับระหว่างแปลไทยเป็นอังกฤษ และอังกฤษเป็นไทย</p>
+            <button id="btn-start-quiz" class="btn-primary mt-4">เริ่มทำแบบทดสอบ</button>
+          </div>
+        </div>
+
+        <div id="quiz-active" class="quiz-container" style="display: none;">
+          <div class="quiz-card">
+            <div class="quiz-header">
+              <span id="quiz-progress">ข้อ 1 / 20</span>
+              <span id="quiz-score-live">คะแนน: 0</span>
+            </div>
+            <h3 id="quiz-question" class="quiz-question">คำถาม...</h3>
+            <div id="quiz-options" class="quiz-options">
+              <!-- Buttons populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-container" style="display: none;">
+          <div class="quiz-card text-center">
+            <h3>สรุปผลคะแนน</h3>
+            <div class="result-details">
+              <p><strong>ชื่อ:</strong> <span id="result-name">-</span></p>
+              <p><strong>รหัสนักศึกษา:</strong> <span id="result-code">-</span></p>
+              <div class="final-score" id="result-score">0 / 20</div>
+            </div>
+            <button id="btn-retry-quiz" class="btn-secondary mt-4">ทำแบบทดสอบอีกครั้ง</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
