@@ -158,6 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentQuestionIndex = 0;
   let score = 0;
   let questions = [];
+  let startTime = 0;
+  let endTime = 0;
 
   // Helper: Shuffle array
   function shuffle(array) {
@@ -261,9 +263,47 @@ document.addEventListener('DOMContentLoaded', () => {
     quizActive.style.display = 'none';
     quizResult.style.display = 'block';
     
-    document.getElementById('result-name').innerText = localStorage.getItem('studentName') || 'Unknown';
-    document.getElementById('result-code').innerText = localStorage.getItem('studentCode') || 'Unknown';
+    // Calculate time
+    endTime = Date.now();
+    let timeDiff = Math.floor((endTime - startTime) / 1000); // in seconds
+    let minutes = Math.floor(timeDiff / 60);
+    let seconds = timeDiff % 60;
+    let timeText = minutes > 0 ? `${minutes} นาที ${seconds} วินาที` : `${seconds} วินาที`;
+    
+    const studentName = localStorage.getItem('studentName') || 'Unknown';
+    const studentCode = localStorage.getItem('studentCode') || 'Unknown';
+
+    document.getElementById('result-name').innerText = studentName;
+    document.getElementById('result-code').innerText = studentCode;
     document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+    document.getElementById('result-time').innerText = timeText;
+
+    // Send data to Google Sheets
+    const loadingOverlay = document.getElementById('quiz-loading');
+    const successMsg = document.getElementById('quiz-success-msg');
+    
+    loadingOverlay.classList.add('active');
+    successMsg.style.display = 'none';
+
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzlzK2-m6qM1AM7HSOVshcV0g_Jr1t4511ws6a4KtwWp_t62Bt1w6poia3vLf8-UoAg/exec';
+    
+    // Use URLSearchParams for x-www-form-urlencoded format that GAS e.parameter expects
+    const formData = new URLSearchParams();
+    formData.append('name', studentName);
+    formData.append('code', studentCode);
+    formData.append('score', score);
+    formData.append('time', timeText);
+
+    fetch(scriptURL, { method: 'POST', body: formData })
+      .then(response => {
+        loadingOverlay.classList.remove('active');
+        successMsg.style.display = 'block';
+      })
+      .catch(error => {
+        console.error('Error!', error.message);
+        loadingOverlay.classList.remove('active');
+        // If it fails (e.g. CORS on local), at least it won't block the UI forever.
+      });
   }
 
   btnStartQuiz.addEventListener('click', () => {
@@ -273,6 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     score = 0;
     currentQuestionIndex = 0;
+    startTime = Date.now(); // Start timer
     questions = generateQuestions(20);
     loadQuestion();
   });
